@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sliding Panel</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body onload="loadProducts()">
+    <header>Sliding Panel</header>
+    <section>
+        <div class="products" id="productlist"></div>
+        <div class="overlay" id="overlay">
+            <div class="panel">
+                <button onclick="closePanel()">X</button>
+                <h2 id="prodname"></h2>
+                <p id="proddesc"></p>
+                <h3 id="prodprice"></h3>
+            </div>
+        </div>
+    </section>
+    <footer>Copyright @ 2025. All rights reserved.</footer>
+</body>
+<script>
+    const products = [
+    { 
+        name: 'BMW 3 Series', 
+        shortDesc: 'Luxury sedan with sporty handling', 
+        desc: 'Powered by a 2.0L TwinPower Turbo engine with advanced driving dynamics and premium interior design.', 
+        price: 4800000 
+    },
+    { 
+        name: 'BMW 5 Series', 
+        shortDesc: 'Executive luxury and comfort', 
+        desc: 'Spacious sedan featuring adaptive drive modes, digital cockpit, and efficient hybrid powertrain options.', 
+        price: 5700000 
+    },
+    { 
+        name: 'BMW 7 Series', 
+        shortDesc: 'Flagship luxury and innovation', 
+        desc: 'Combines V8 power with executive seating, ambient lighting, and next-gen BMW iDrive technology.', 
+        price: 9500000 
+    },
+    { 
+        name: 'BMW X1', 
+        shortDesc: 'Compact luxury SUV', 
+        desc: 'Efficient turbocharged engine with dynamic design, ideal for city and highway comfort.', 
+        price: 4200000 
+    },
+    { 
+        name: 'BMW X3', 
+        shortDesc: 'Sporty and versatile SUV', 
+        desc: 'All-wheel drive with superior cargo space and intuitive digital interface.', 
+        price: 5300000 
+    },
+    { 
+        name: 'BMW X5', 
+        shortDesc: 'Premium mid-size SUV', 
+        desc: 'Features a 3.0L turbo engine, intelligent xDrive, panoramic sunroof, and luxury interior.', 
+        price: 6800000 
+    },
+    { 
+        name: 'BMW X7', 
+        shortDesc: 'Luxury full-size SUV', 
+        desc: 'Three-row seating, cutting-edge tech, and commanding road presence with exceptional performance.', 
+        price: 9500000 
+    },
+    { 
+        name: 'BMW i4', 
+        shortDesc: 'Electric Gran Coupe', 
+        desc: 'Fully electric performance car offering up to 300 miles range and instant torque delivery.', 
+        price: 6200000
+    },
+    { 
+        name: 'BMW iX', 
+        shortDesc: 'Electric luxury SUV', 
+        desc: 'Innovative design with dual-motor AWD, futuristic interior, and sustainable materials.', 
+        price: 8500000
+    },
+    { 
+        name: 'BMW M4 Coupe', 
+        shortDesc: 'High-performance sports coupe', 
+        desc: 'Twin-turbo inline-6 engine, aggressive styling, and track-level handling precision.', 
+        price: 7800000
+    },
+];
+
+function loadProducts(){
+    productlist.innerHTML = "";
+    for(i=0;i<10;i++){
+        productlist.innerHTML += `<div onclick="showPanel(${i})">
+                                  <h3>${products[i].name}</h3>
+                                  <p>${products[i].shortDesc}</p>
+                                  <span>View info..</span>
+                                  </div>
+                                  `;
+
+     }
+    }
+
+    function showPanel(index){
+        prodname.innerHTML = products[index].name;
+        proddesc.innerHTML = products[index].desc;
+        prodprice.innerHTML = "Price: $" + products[index].price;
+        overlay.classList.add("show");
+    }
+
+    function closePanel(){
+        overlay.classList.remove("show");
+    }
+</script>
+</html>
